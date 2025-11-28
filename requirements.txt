@@ -2,3 +2,6 @@ torch
 datasets
 transformers
 torchvision
+accelerate
+bitsandbytes
+pillow

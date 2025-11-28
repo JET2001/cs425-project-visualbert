@@ -40,8 +40,8 @@ To run model development code, please install all needed dependencies using `req
 pip install --no-cache-dir --default-timeout=100 -r requirements.txt
 ```
 
-#### Next download SIMMC 2.1 dataset into your computer
-
+#### Download SIMMC2.0 Dataset
+Please follow the steps found in this README: https://github.com/facebookresearch/simmc2 
 
 #### Run the baseline
 To run the baseline, execute from the top level of this repository:
@@ -60,3 +60,6 @@ To run the supervised attention modification, execute from the top level of this
 ```
 python visualbert_gpt/training/run_supervised_attn.py
 ```
+
+### Run Qwen2-VL
+This is a Python Notebook - that has been run on the school's GPU. We have saved the outputs of the run in `qwen2-vl/baseline_sft_new.ipynb`. 
