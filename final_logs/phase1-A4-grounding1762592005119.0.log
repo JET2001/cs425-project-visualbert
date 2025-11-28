@@ -1,0 +1,62 @@
+class Config:    
+    def __init__(self):
+        for path in [self.checkpoint_dir, self.logdir, self.best_model_dir, self.checkpoint_model_path]:
+            os.makedirs(path, exist_ok=True)
+        
+    detr_model_name = "yainage90/fashion-object-detection"
+    detr_threshold = 0.5
+    detr_trainable = False
+    roi_align = True
+
+    device = "cuda" if th.cuda.is_available() else "cpu"
+    
+    vb_model = "uclanlp/visualbert-vqa-coco-pre"
+    fusion_type="default"
+    dropout=0.2
+    sanity_check=True
+    batch_size = 32 # 16 --> OOM for 16 gb vram
+    lr = 2.5e-4
+
+    simmc_json_train = "./data/ambiguous_candidates/simmc2.1_ambiguous_candidates_dstc11_train.json"
+    simmc_json_dev = "./data/ambiguous_candidates/simmc2.1_ambiguous_candidates_dstc11_dev.json"
+    image_dir = "./data/scene_images_dstc10_public"
+    scene_dir = "./data/public"
+
+    max_length = 256
+    max_turns = 5
+    use_gpu = th.cuda.is_available()
+
+    criterion_coref = nn.BCEWithLogitsLoss(reduction = 'none')
+    lambda_dst = 1.0
+    skip_dst = True
+
+
+    num_epoch = 20
+    hard_stop_at_step_no = 1001
+    val_interval = 100
+    logdir = "logs"
+    logname = f"phase1-A4-grounding{time.time_ns()//1e6}.log"
+    logfile_path = f"{logdir}/{logname}"
+    checkpoint_dir = 'checkpoints'
+    best_model_dir = f"{checkpoint_dir}/{logfile_path.rstrip('.log')}"
+    checkpoint_model_path = f"{best_model_dir}/checkpoint_best"
+    # checkpoint = None
+    warmup_ratio = 0.05
+    lr_decay = 0.8
+    weight_decay = 0.05
+    min_lr_ratio = 1e-2
+
+    num_objects = 30
+    max_detected_objects= 30
+
+Epoch Epoch 1 Step 0 | F1 [Eval] 0.3714744734023563 | Loss 0.5645 | F1 0.3715 | Threshold 0.2806 | Precision 0.2281 | Recall 1.0000 | Train Loss 0.6496 | F1 (aln) 0.3715 | Threshold (aln) 0.2806 | Precision (aln) 0.2281 | Recall (aln) 1.0000
+Epoch Epoch 1 Step 100 | F1 [Eval] 0.34572748267898384 | Loss 0.5443 | F1 0.3720 | Threshold 0.2312 | Precision 0.2285 | Recall 0.9990 | Train Loss 0.5657 | F1 (aln) 0.3720 | Threshold (aln) 0.2312 | Precision (aln) 0.2285 | Recall (aln) 0.9990
+Epoch Epoch 2 Step 200 | F1 [Eval] 0.20541549953314658 | Loss 0.5365 | F1 0.3723 | Threshold 0.1654 | Precision 0.2288 | Recall 0.9986 | Train Loss 0.5448 | F1 (aln) 0.3723 | Threshold (aln) 0.1654 | Precision (aln) 0.2288 | Recall (aln) 0.9986
+Epoch Epoch 3 Step 300 | F1 [Eval] 0.27860106698280973 | Loss 0.5316 | F1 0.3969 | Threshold 0.1811 | Precision 0.2688 | Recall 0.7588 | Train Loss 0.5349 | F1 (aln) 0.3969 | Threshold (aln) 0.1811 | Precision (aln) 0.2688 | Recall (aln) 0.7588
+Epoch Epoch 4 Step 400 | F1 [Eval] 0.3363782912412681 | Loss 0.5273 | F1 0.4111 | Threshold 0.1636 | Precision 0.2998 | Recall 0.6535 | Train Loss 0.4705 | F1 (aln) 0.4111 | Threshold (aln) 0.1636 | Precision (aln) 0.2998 | Recall (aln) 0.6535
+Epoch Epoch 4 Step 500 | F1 [Eval] 0.40522111825443213 | Loss 0.5331 | F1 0.4131 | Threshold 0.2451 | Precision 0.3421 | Recall 0.5214 | Train Loss 0.6093 | F1 (aln) 0.4131 | Threshold (aln) 0.2451 | Precision (aln) 0.3421 | Recall (aln) 0.5214
+Epoch Epoch 5 Step 600 | F1 [Eval] 0.34539315002411963 | Loss 0.5267 | F1 0.3951 | Threshold 0.1145 | Precision 0.2510 | Recall 0.9274 | Train Loss 0.4742 | F1 (aln) 0.3951 | Threshold (aln) 0.1145 | Precision (aln) 0.2510 | Recall (aln) 0.9274
+Epoch Epoch 6 Step 700 | F1 [Eval] 0.36025123373710183 | Loss 0.5204 | F1 0.4031 | Threshold 0.1746 | Precision 0.2568 | Recall 0.9370 | Train Loss 0.5469 | F1 (aln) 0.4031 | Threshold (aln) 0.1746 | Precision (aln) 0.2568 | Recall (aln) 0.9370
+Epoch Epoch 7 Step 800 | F1 [Eval] 0.3627450980392157 | Loss 0.5860 | F1 0.3923 | Threshold 0.1216 | Precision 0.2656 | Recall 0.7501 | Train Loss 0.5689 | F1 (aln) 0.3923 | Threshold (aln) 0.1216 | Precision (aln) 0.2656 | Recall (aln) 0.7501
+Epoch Epoch 7 Step 900 | F1 [Eval] 0.37322515212981744 | Loss 0.6421 | F1 0.3916 | Threshold 0.1216 | Precision 0.2470 | Recall 0.9443 | Train Loss 0.5367 | F1 (aln) 0.3916 | Threshold (aln) 0.1216 | Precision (aln) 0.2470 | Recall (aln) 0.9443
+Epoch Epoch 8 Step 1000 | F1 [Eval] 0.3357873210633947 | Loss 0.5385 | F1 0.3891 | Threshold 0.2177 | Precision 0.2942 | Recall 0.5742 | Train Loss 0.5147 | F1 (aln) 0.3891 | Threshold (aln) 0.2177 | Precision (aln) 0.2942 | Recall (aln) 0.5742

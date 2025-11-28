@@ -1,0 +1,95 @@
+nohup: ignoring input
+Some weights of BertForTokenClassification were not initialized from the model checkpoint at bert-base-uncased and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+Loading: ../../data/ambiguous_candidates/simmc2.1_ambiguous_candidates_dstc11_train.json
+Loading: ../../data/ambiguous_candidates/simmc2.1_ambiguous_candidates_dstc11_dev.json
+Loading: ../../data/ambiguous_candidates/simmc2.1_ambiguous_candidates_dstc11_devtest.json
+Loading: ../../data/ambiguous_candidates/simmc2.1_ambiguous_candidates_dstc11_teststd.json
+[Ep: 0.00][Loss: 35.46]
+Evaluating ..
+0it [00:00, ?it/s]2it [00:00, 18.26it/s]5it [00:00, 20.01it/s]8it [00:00, 19.53it/s]10it [00:00, 18.53it/s]12it [00:00, 18.42it/s]15it [00:00, 19.19it/s]18it [00:00, 21.18it/s]21it [00:01, 22.10it/s]24it [00:01, 23.27it/s]26it [00:01, 21.40it/s]
+# Instances evaluated: 414
+[dev]  Rec: 0.9453  |  Prec: 0.2219  |  F1: 0.3594
+0it [00:00, ?it/s]2it [00:00, 17.13it/s]4it [00:00, 14.71it/s]6it [00:00, 16.15it/s]8it [00:00, 16.67it/s]11it [00:00, 18.23it/s]15it [00:00, 22.60it/s]18it [00:00, 21.84it/s]22it [00:01, 24.93it/s]25it [00:01, 24.76it/s]28it [00:01, 25.62it/s]31it [00:01, 26.46it/s]34it [00:01, 25.78it/s]37it [00:01, 24.53it/s]40it [00:01, 24.20it/s]43it [00:01, 25.35it/s]47it [00:01, 28.33it/s]50it [00:02, 27.93it/s]53it [00:02, 27.91it/s]57it [00:02, 29.22it/s]59it [00:02, 24.84it/s]
+Saving: results/results_devtest_best.json
+# Instances evaluated: 940
+[devtest]  Rec: 0.9485  |  Prec: 0.2217  |  F1: 0.3595
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+Saving: results/results_teststd_0.json
+# Instances evaluated: 0
+Current best performance: {'dev': 0.35938864628820955, 'iter_id': 0, 'epoch': 0.0, 'devtest': 0.3594558627827887, 'teststd': 0.0}
+[Ep: 0.38][Loss: 16.20]
+[Ep: 0.75][Loss: 11.47]
+Evaluating ..
+0it [00:00, ?it/s]2it [00:00, 18.34it/s]4it [00:00, 19.22it/s]7it [00:00, 19.98it/s]9it [00:00, 18.82it/s]11it [00:00, 17.81it/s]13it [00:00, 18.28it/s]15it [00:00, 18.35it/s]18it [00:00, 20.53it/s]21it [00:01, 21.50it/s]24it [00:01, 22.67it/s]26it [00:01, 20.80it/s]
+# Instances evaluated: 414
+[dev]  Rec: 0.1964  |  Prec: 0.4476  |  F1: 0.2730
+[Ep: 1.13][Loss: 10.97]
+[Ep: 1.51][Loss: 9.81]
+[Ep: 1.89][Loss: 9.22]
+Evaluating ..
+0it [00:00, ?it/s]2it [00:00, 17.73it/s]4it [00:00, 18.57it/s]7it [00:00, 19.30it/s]9it [00:00, 18.64it/s]11it [00:00, 17.83it/s]13it [00:00, 18.32it/s]15it [00:00, 18.29it/s]18it [00:00, 20.63it/s]21it [00:01, 21.65it/s]24it [00:01, 22.55it/s]26it [00:01, 20.62it/s]
+# Instances evaluated: 414
+[dev]  Rec: 0.1922  |  Prec: 0.3856  |  F1: 0.2565
+[Ep: 2.26][Loss: 8.65]
+[Ep: 2.64][Loss: 8.68]
+Evaluating ..
+0it [00:00, ?it/s]2it [00:00, 16.93it/s]4it [00:00, 17.84it/s]7it [00:00, 18.81it/s]9it [00:00, 17.93it/s]11it [00:00, 17.16it/s]13it [00:00, 17.58it/s]15it [00:00, 17.76it/s]18it [00:00, 19.48it/s]21it [00:01, 20.67it/s]24it [00:01, 21.45it/s]26it [00:01, 19.73it/s]
+# Instances evaluated: 414
+[dev]  Rec: 0.3331  |  Prec: 0.5266  |  F1: 0.4081
+0it [00:00, ?it/s]2it [00:00, 18.25it/s]4it [00:00, 15.54it/s]6it [00:00, 16.89it/s]8it [00:00, 17.18it/s]11it [00:00, 18.73it/s]15it [00:00, 23.08it/s]18it [00:00, 22.36it/s]22it [00:01, 25.33it/s]25it [00:01, 25.24it/s]28it [00:01, 26.13it/s]31it [00:01, 26.26it/s]34it [00:01, 25.61it/s]37it [00:01, 24.53it/s]40it [00:01, 24.08it/s]43it [00:01, 25.34it/s]47it [00:01, 28.39it/s]50it [00:02, 27.89it/s]53it [00:02, 27.61it/s]57it [00:02, 28.97it/s]59it [00:02, 25.08it/s]
+Saving: results/results_devtest_best.json
+# Instances evaluated: 940
+[devtest]  Rec: 0.2811  |  Prec: 0.5159  |  F1: 0.3639
+0it [00:00, ?it/s]0it [00:00, ?it/s]
+Saving: results/results_teststd_794.json
+# Instances evaluated: 0
+Current best performance: {'dev': 0.4080675422138836, 'iter_id': 794, 'epoch': 2.9969332389714554, 'devtest': 0.36393484025760825, 'teststd': 0.0}
+[Ep: 3.02][Loss: 8.66]
+[Ep: 3.40][Loss: 8.09]
+[Ep: 3.77][Loss: 8.13]
+Evaluating ..
+0it [00:00, ?it/s]2it [00:00, 16.43it/s]4it [00:00, 17.07it/s]6it [00:00, 18.02it/s]8it [00:00, 16.97it/s]10it [00:00, 16.26it/s]12it [00:00, 16.21it/s]14it [00:00, 16.96it/s]16it [00:00, 17.31it/s]19it [00:01, 19.98it/s]22it [00:01, 20.08it/s]25it [00:01, 21.04it/s]26it [00:01, 18.87it/s]
+# Instances evaluated: 414
+[dev]  Rec: 0.3197  |  Prec: 0.4550  |  F1: 0.3755
+[Ep: 4.15][Loss: 7.86]
+[Ep: 4.53][Loss: 7.40]
+[Ep: 4.91][Loss: 7.14]
+Evaluating ..
+0it [00:00, ?it/s]2it [00:00, 15.76it/s]4it [00:00, 16.39it/s]6it [00:00, 17.44it/s]8it [00:00, 16.61it/s]10it [00:00, 15.79it/s]12it [00:00, 15.72it/s]14it [00:00, 16.49it/s]16it [00:00, 16.99it/s]19it [00:01, 19.68it/s]21it [00:01, 19.35it/s]24it [00:01, 20.23it/s]26it [00:01, 18.36it/s]
+# Instances evaluated: 414
+[dev]  Rec: 0.1240  |  Prec: 0.5714  |  F1: 0.2038
+[Ep: 5.28][Loss: 7.19]
+[Ep: 5.66][Loss: 7.10]
+Evaluating ..
+0it [00:00, ?it/s]2it [00:00, 15.49it/s]4it [00:00, 15.80it/s]6it [00:00, 16.74it/s]8it [00:00, 16.06it/s]10it [00:00, 15.36it/s]12it [00:00, 15.18it/s]14it [00:00, 15.96it/s]16it [00:01, 16.31it/s]19it [00:01, 18.96it/s]21it [00:01, 18.83it/s]24it [00:01, 19.67it/s]26it [00:01, 17.78it/s]
+# Instances evaluated: 414
+[dev]  Rec: 0.2841  |  Prec: 0.5373  |  F1: 0.3717
+[Ep: 6.04][Loss: 7.20]
+[Ep: 6.42][Loss: 6.92]
+[Ep: 6.79][Loss: 6.74]
+Evaluating ..
+0it [00:00, ?it/s]2it [00:00, 15.19it/s]4it [00:00, 15.37it/s]6it [00:00, 16.07it/s]8it [00:00, 15.40it/s]10it [00:00, 14.65it/s]12it [00:00, 14.57it/s]14it [00:00, 15.26it/s]16it [00:01, 15.67it/s]19it [00:01, 18.22it/s]21it [00:01, 17.99it/s]24it [00:01, 19.04it/s]26it [00:01, 17.12it/s]
+# Instances evaluated: 414
+[dev]  Rec: 0.2328  |  Prec: 0.5512  |  F1: 0.3273
+[Ep: 7.17][Loss: 6.42]
+[Ep: 7.55][Loss: 6.41]
+[Ep: 7.93][Loss: 6.30]
+Evaluating ..
+0it [00:00, ?it/s]2it [00:00, 14.20it/s]4it [00:00, 14.76it/s]6it [00:00, 15.33it/s]8it [00:00, 14.71it/s]10it [00:00, 14.20it/s]12it [00:00, 14.31it/s]14it [00:00, 15.04it/s]16it [00:01, 15.39it/s]19it [00:01, 17.79it/s]21it [00:01, 17.55it/s]24it [00:01, 18.49it/s]26it [00:01, 16.64it/s]
+# Instances evaluated: 414
+[dev]  Rec: 0.3078  |  Prec: 0.4972  |  F1: 0.3802
+[Ep: 8.30][Loss: 6.29]
+[Ep: 8.68][Loss: 6.12]
+Evaluating ..
+0it [00:00, ?it/s]2it [00:00, 13.80it/s]4it [00:00, 14.42it/s]6it [00:00, 14.88it/s]8it [00:00, 14.33it/s]10it [00:00, 13.77it/s]12it [00:00, 13.92it/s]14it [00:00, 14.68it/s]16it [00:01, 15.02it/s]19it [00:01, 17.44it/s]21it [00:01, 17.32it/s]24it [00:01, 18.22it/s]26it [00:01, 18.61it/s]26it [00:01, 16.25it/s]
+# Instances evaluated: 414
+[dev]  Rec: 0.2607  |  Prec: 0.4844  |  F1: 0.3390
+[Ep: 9.06][Loss: 5.67]
+[Ep: 9.44][Loss: 5.65]
+[Ep: 9.81][Loss: 5.64]
+Evaluating ..
+0it [00:00, ?it/s]2it [00:00, 13.22it/s]4it [00:00, 13.78it/s]6it [00:00, 14.33it/s]8it [00:00, 13.84it/s]10it [00:00, 13.38it/s]12it [00:00, 13.51it/s]14it [00:01, 14.19it/s]16it [00:01, 14.58it/s]19it [00:01, 16.80it/s]21it [00:01, 16.52it/s]23it [00:01, 17.29it/s]25it [00:01, 17.82it/s]26it [00:01, 15.68it/s]
+# Instances evaluated: 414
+[dev]  Rec: 0.3201  |  Prec: 0.5311  |  F1: 0.3994
